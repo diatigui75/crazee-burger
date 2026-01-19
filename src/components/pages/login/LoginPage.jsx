@@ -4,12 +4,12 @@ import Logo from "../../reusable-ul/logo"
 
 
 export default function LoginPage() {
-    return (
-        <LoginPageStyled>
-            <Logo />
-            <LoginForm />
-        </LoginPageStyled>
-    )
+  return (
+    <LoginPageStyled>
+      <Logo />
+      <LoginForm />
+    </LoginPageStyled>
+  )
 }
 
 const LoginPageStyled = styled.div`
@@ -20,7 +20,7 @@ const LoginPageStyled = styled.div`
   align-items: center;
 
   ::before {
-    content: "avant";    
+    content: "";    
     background: url("images/burger-background.jpg") rgba(0,0,0,0.7);
     background-size: cover;
     background-position: center;
