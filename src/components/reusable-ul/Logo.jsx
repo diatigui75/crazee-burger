@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export default function Logo() {
     return (
-        <LogoStyled>logo haha </LogoStyled>
+        <LogoStyled>LOGO CRAZEE BURGER</LogoStyled>
     )
 }
 
