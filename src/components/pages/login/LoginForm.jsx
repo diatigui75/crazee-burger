@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import styled from "styled-components"
+import { theme } from "../../../theme"
+
 
 export default function LoginForm() {
 
@@ -28,38 +30,25 @@ export default function LoginForm() {
     // Affichage (render)
 
     return (
-        <LoginFormStyled action="submit" onSubmit={handleSubmit}>
-            <h1 className="alex">Bienvenue chez nous !</h1> <br />
-            <h2 className="bonbon"> Connectez-vous</h2>
-            <input value={inputValue}
-                onChange={handleChange}
-                type="text"
-                placeholder="Entrez votre prénom..."
-                required />
-            <button type="submit">Accéder à votre espace</button>
-        </LoginFormStyled>
+        <div action="submit" onSubmit={handleSubmit}>
+            <div>
+                <h1 >Bienvenue chez nous !</h1> <br />
+                <h2 > Connectez-vous</h2>
+            </div>
+            <div >
+                <input value={inputValue}
+                    onChange={handleChange}
+                    type="text"
+                    placeholder="Entrez votre prénom"
+                    required />
+                <button type="submit">Accéder à votre espace</button>
+            </div>
+        </div>
     )
 
 }
 
+
 const LoginFormStyled = styled.form`
-    border: 1px solid red;
 
-    h1{
-    font-size: 50px;
-    color: red;
-    background-color: green;
-    }
-
-    .bonbon {
-    background-color: pink;
-    font-size: 18px;
-}
-
-    button {
-    background-color: blue;
-}
-.alex {
-    background-color: green;
-}
-    `  
+`
