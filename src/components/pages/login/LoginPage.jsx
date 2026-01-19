@@ -1,9 +1,22 @@
-
-import { useState } from "react"
 import LoginForm from "./LoginForm"
+import styled from "styled-components"
+import Logo from "../../reusable-ul/logo"
+
 
 export default function LoginPage() {
-
-    return <LoginForm />
-
+    return (
+        <LoginPageStyled>
+            <Logo />
+            <LoginForm />
+        </LoginPageStyled>
+    )
 }
+
+const LoginPageStyled = styled.div`
+  background: red;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+`
