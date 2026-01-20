@@ -13,26 +13,23 @@ export default function Logo() {
 const LogoStyled = styled.div`
   display: flex;
   align-items: center;
-  transform: scale(2.5);
+    gap: 10px;
+  transform: scale(2.2); /* un peu moins gros = plus proche capture */
 
   h1 {
-    display: inline;
-    text-align: center;
+    margin: 0;
     color: #ffa01b;
-    font-size: 36px;
+    font-size: 40px;
     line-height: 1em;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: 2px;
     font-family: "Amatic SC", cursive;
   }
 
   img {
-    object-fit: contain;
-    object-position: center;
     height: 60px;
-    width: 80px; // for Safari and Firefox
-    margin: 0 5px;
-    opacity: 0.7; /* Rendre le logo semi-transparent */
+    width: 85px;
+    object-fit: contain;
   }
 `;

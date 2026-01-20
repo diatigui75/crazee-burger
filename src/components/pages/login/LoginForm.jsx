@@ -3,57 +3,62 @@ import { useNavigate } from 'react-router-dom'
 import styled from "styled-components"
 import { theme } from "../../../theme"
 import { BsPersonCircle } from 'react-icons/bs'
+import { IoChevronForward } from 'react-icons/io5'
 
 
 export default function LoginForm() {
 
-    // États (state, données)
-    const [inputValue, setInputValue] = useState("")
-    const navigate = useNavigate()
+  // États (state, données)
+  const [inputValue, setInputValue] = useState("")
+  const navigate = useNavigate()
 
 
 
-    // Comportements
+  // Comportements
 
-    const handleSubmit = (event) => {
-        event.preventDefault()
-        //  alert(`Bonjour, ${inputValue} `)
-        setInputValue("")
-        navigate(`/order/${inputValue}`)
-    }
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    //  alert(`Bonjour, ${inputValue} `)
+    setInputValue("")
+    navigate(`/order/${inputValue}`)
+  }
 
-    const handleChange = (event) => {
-        setInputValue(event.target.value)
-    }
+  const handleChange = (event) => {
+    setInputValue(event.target.value)
+  }
 
-    const titreH2Style = { backgroundColor: "green", color: "white", fontSize: 20 }
+  const titreH2Style = { backgroundColor: "green", color: "white", fontSize: 20 }
 
-    // Affichage (render)
+  // Affichage (render)
 
-    return (
-        <LoginFormStyled action="submit" onSubmit={handleSubmit}>
-            <div>
-                <h1 >Bienvenue chez nous !</h1> <hr />
-                <h2 > Connectez-vous</h2>
-            </div>
-            <div >
-                <div className="input-with-icon">
-                    <BsPersonCircle className="icon" />
-                    <input value={inputValue}
-                        onChange={handleChange}
-                        type="text"
-                        placeholder="Entrez votre prénom"
-                        required />
-                </div>
-                <button type="submit">Accéder à votre espace</button>
-            </div>
-        </LoginFormStyled>
-    )
+  return (
+    <LoginFormStyled action="submit" onSubmit={handleSubmit}>
+      <div>
+        <h1 >Bienvenue chez nous !</h1> <hr />
+        <h2 > Connectez-vous</h2>
+      </div>
+      <div >
+        <div className="input-with-icon">
+          <BsPersonCircle className="icon" />
+          <input value={inputValue}
+            onChange={handleChange}
+            type="text"
+            placeholder="Entrez votre prénom"
+            required />
+        </div>
+        <button className="button-with-icon">
+          <span>Accéder à mon espace</span>
+          <IoChevronForward className="icon" />
+        </button>
+
+      </div>
+    </LoginFormStyled>
+  )
 
 }
 
 const LoginFormStyled = styled.div`
-  background: green;
+
   text-align: center;
   max-width: 500px;
   min-width: 400px;
@@ -79,16 +84,20 @@ const LoginFormStyled = styled.div`
     font-size: 36px;
   }
 
-    .input-with-icon {
-  /* border: 1px solid red; */
+  
+
+.input-with-icon {
   background-color: #fff;
   border-radius: 5px;
   display: flex;
   align-items: center;
   padding: 18px 24px;
-  margin: 18px 0; /* could be handled in Parent too */
-  /* white-space: nowrap; */
+  margin: 18px 0;
+  border: 2px solid transparent;
+
+  
 }
+
 
 .icon {
   font-size: 15px;
@@ -101,14 +110,63 @@ input {
   border: none;
   font-size: 15px;
   color: #17161a;
-  /* width: 100%; */
+ // width: 100%;
   /* display: flex; */
 }
 
 ::placeholder {
   background: white;
-  color: lightgrey;
+  color: #827575;
+  font-size: 15px;
 }
+
+.button-with-icon {
+  width: 100%;
+  border: 1px solid red;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1;
+
+  padding: 18px 24px;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  background-color: #ff9f1b;
+  border: 1px solid #ff9f1b;
+}
+
+/* ✅ HOVER UNIQUEMENT SUR LE BOUTON */
+.button-with-icon:hover:not(:disabled) {
+  background-color: white;
+  color: #ff9f1b;
+}
+
+/* ✅ ACTIVE */
+.button-with-icon:active {
+  background-color: #ff9f1b;
+  color: white;
+}
+
+/* ✅ DISABLED */
+.button-with-icon:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 15px;
+  margin-left: 10px;
+}
+
+
 
 `
 
