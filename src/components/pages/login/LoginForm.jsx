@@ -57,7 +57,7 @@ export default function LoginForm() {
 
 }
 
-const LoginFormStyled = styled.div`
+const LoginFormStyled = styled.form`
 
   text-align: center;
   max-width: 500px;
@@ -95,7 +95,6 @@ const LoginFormStyled = styled.div`
   margin: 18px 0;
   border: 2px solid transparent;
 
-  
 }
 
 
@@ -134,7 +133,7 @@ input {
   padding: 18px 24px;
   border-radius: 5px;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 550px;
   color: white;
   background-color: #ff9f1b;
   border: 1px solid #ff9f1b;
