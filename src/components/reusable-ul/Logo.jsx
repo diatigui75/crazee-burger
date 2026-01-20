@@ -33,5 +33,6 @@ const LogoStyled = styled.div`
     height: 60px;
     width: 80px; // for Safari and Firefox
     margin: 0 5px;
+    opacity: 0.7; /* Rendre le logo semi-transparent */
   }
 `;

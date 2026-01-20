@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styled from "styled-components"
 import { theme } from "../../../theme"
+import { BsPersonCircle } from 'react-icons/bs'
 
 
 export default function LoginForm() {
@@ -36,11 +37,14 @@ export default function LoginForm() {
                 <h2 > Connectez-vous</h2>
             </div>
             <div >
-                <input value={inputValue}
-                    onChange={handleChange}
-                    type="text"
-                    placeholder="Entrez votre prénom"
-                    required />
+                <div className="input-with-icon">
+                    <BsPersonCircle className="icon" />
+                    <input value={inputValue}
+                        onChange={handleChange}
+                        type="text"
+                        placeholder="Entrez votre prénom"
+                        required />
+                </div>
                 <button type="submit">Accéder à votre espace</button>
             </div>
         </LoginFormStyled>
@@ -74,5 +78,37 @@ const LoginFormStyled = styled.div`
     color: white;
     font-size: 36px;
   }
+
+    .input-with-icon {
+  /* border: 1px solid red; */
+  background-color: #fff;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  padding: 18px 24px;
+  margin: 18px 0; /* could be handled in Parent too */
+  /* white-space: nowrap; */
+}
+
+.icon {
+  font-size: 15px;
+  margin-right: 8px;
+  color: #93a2b1;
+  /* min-width: 1em; // that way, the icon size is NOT affected */
+}
+
+input {
+  border: none;
+  font-size: 15px;
+  color: #17161a;
+  /* width: 100%; */
+  /* display: flex; */
+}
+
+::placeholder {
+  background: white;
+  color: lightgrey;
+}
+
 `
 
