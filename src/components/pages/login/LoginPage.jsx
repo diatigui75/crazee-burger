@@ -13,6 +13,7 @@ export default function LoginPage() {
 }
 
 const LoginPageStyled = styled.div`
+position: relative;
   height: 100vh;
   display: flex;
   flex-direction: column;
