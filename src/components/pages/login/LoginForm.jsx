@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styled from "styled-components"
-import { theme } from "../../../theme"
-import { BsPersonCircle } from 'react-icons/bs'
 import { IoChevronForward } from 'react-icons/io5'
+import Input from './input'
+import { BsPersonCircle } from 'react-icons/bs'
 
 
 export default function LoginForm() {
@@ -27,8 +27,6 @@ export default function LoginForm() {
     setInputValue(event.target.value)
   }
 
-  const titreH2Style = { backgroundColor: "green", color: "white", fontSize: 20 }
-
   // Affichage (render)
 
   return (
@@ -38,14 +36,14 @@ export default function LoginForm() {
         <h2 > Connectez-vous</h2>
       </div>
       <div >
-        <div className="input-with-icon">
-          <BsPersonCircle className="icon" />
-          <input value={inputValue}
-            onChange={handleChange}
-            type="text"
-            placeholder="Entrez votre prénom"
-            required />
-        </div>
+        <Input
+          value={inputValue}
+          onChange={handleChange}
+          placeholder={"Entrez votre prénom"}
+          required
+          Icon={<BsPersonCircle className="icon" />}
+        />
+
         <button className="button-with-icon">
           <span>Accéder à mon espace</span>
           <IoChevronForward className="icon" />
@@ -83,41 +81,6 @@ const LoginFormStyled = styled.form`
     color: white;
     font-size: 36px;
   }
-
-  
-
-.input-with-icon {
-  background-color: #fff;
-  border-radius: 5px;
-  display: flex;
-  align-items: center;
-  padding: 18px 24px;
-  margin: 18px 0;
-  border: 2px solid transparent;
-
-}
-
-
-.icon {
-  font-size: 15px;
-  margin-right: 8px;
-  color: #93a2b1;
-  /* min-width: 1em; // that way, the icon size is NOT affected */
-}
-
-input {
-  border: none;
-  font-size: 15px;
-  color: #17161a;
- // width: 100%;
-  /* display: flex; */
-}
-
-::placeholder {
-  background: white;
-  color: #827575;
-  font-size: 15px;
-}
 
 .button-with-icon {
   width: 100%;
