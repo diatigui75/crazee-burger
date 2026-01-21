@@ -1,17 +1,17 @@
+import React from "react";
 import styled from "styled-components";
 
 export default function TextInput({ value, onChange, Icon, ...extraProps }) {
   return (
-    <InputStyled className="input-with-icon">
-      {Icon}
+    <InputStyled>
+      {Icon && Icon}
       <input
         type="text"
-        value={value}
         onChange={onChange}
         {...extraProps}
       />
     </InputStyled>
-  )
+  );
 }
 
 const InputStyled = styled.div`
@@ -22,6 +22,8 @@ const InputStyled = styled.div`
   padding: 18px 24px;
   margin: 18px 0;
   border: 2px solid transparent;
+  gap: 8px;
+  min-width: 50px;
 
   input {
     border: none;
@@ -34,6 +36,7 @@ const InputStyled = styled.div`
   input:focus {
     border: 2px solid #007bff;
     border-radius: 5px;
+  
   }
 
   ::placeholder {
@@ -42,8 +45,8 @@ const InputStyled = styled.div`
   }
 
   .icon {
-    font-size: 15px;
+    font-size: 20px;
     margin-right: 8px;
     color: #93a2b1;
   }
-`
+`;

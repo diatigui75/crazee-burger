@@ -1,66 +1,55 @@
-import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import styled from "styled-components"
-import { IoChevronForward } from 'react-icons/io5'
-import TextInput from '../../reusable-ul/TextInput'
-import { BsPersonCircle } from 'react-icons/bs'
-
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import styled from "styled-components";
+import { IoChevronForward } from "react-icons/io5";
+import { BsPersonCircle } from "react-icons/bs";
+import TextInput from "../../reusable-ul/TextInput";
+import PrimaryButton from "../../reusable-ul/PrimaryButton";
 
 export default function LoginForm() {
-
-  // États (state, données)
-  const [inputValue, setInputValue] = useState("")
-  const navigate = useNavigate()
-
-
-
-  // Comportements
+  const [inputValue, setInputValue] = useState("");
+  const navigate = useNavigate();
 
   const handleSubmit = (event) => {
-    event.preventDefault()
-    //  alert(`Bonjour, ${inputValue} `)
-    setInputValue("")
-    navigate(`/order/${inputValue}`)
-  }
+    event.preventDefault();
+    if (!inputValue) return;
+    navigate(`/order/${inputValue}`);
+    setInputValue("");
+  };
 
   const handleChange = (event) => {
-    setInputValue(event.target.value)
-  }
-
-  // Affichage (render)
+    setInputValue(event.target.value);
+  };
 
   return (
-    <LoginFormStyled action="submit" onSubmit={handleSubmit}>
+    <LoginFormStyled onSubmit={handleSubmit}>
       <div>
-        <h1 >Bienvenue chez nous !</h1> <hr />
-        <h2 > Connectez-vous</h2>
+        <h1>Bienvenue chez nous !</h1>
+        <hr />
+        <h2>Connectez-vous</h2>
       </div>
-      <div >
+      <div>
         <TextInput
           value={inputValue}
           onChange={handleChange}
-          placeholder={"Entrez votre prénom"}
+          placeholder="Entrez votre prénom"
           required
-          Icon={<BsPersonCircle className="icon" />}
+          Icon={<BsPersonCircle />}
         />
-
-        <button className="button-with-icon">
-          <span>Accéder à mon espace</span>
-          <IoChevronForward className="icon" />
-        </button>
-
+        <PrimaryButton
+          label={"Accéder à mon espace"}
+          Icon={<IoChevronForward className="icon" />}
+        />
       </div>
     </LoginFormStyled>
-  )
-
+  );
 }
 
 const LoginFormStyled = styled.form`
-
   text-align: center;
   max-width: 500px;
   min-width: 400px;
-  margin: 0px auto;
+  margin: 0 auto;
   padding: 2.5rem 2rem;
   border-radius: 5px;
   font-family: "Amatic SC", cursive;
@@ -76,59 +65,16 @@ const LoginFormStyled = styled.form`
   }
 
   h2 {
-    color: #8e8b8b;
-    margin: 20px 10px 10px;
     color: white;
+    margin: 20px 10px 10px;
     font-size: 36px;
   }
 
-.button-with-icon {
-  width: 100%;
-  border: 1px solid red;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  white-space: nowrap;
-  text-decoration: none;
-  line-height: 1;
-
-  padding: 18px 24px;
-  border-radius: 5px;
-  font-size: 15px;
-  font-weight: 550px;
-  color: white;
-  background-color: #ff9f1b;
-  border: 1px solid #ff9f1b;
-}
-
-/* ✅ HOVER UNIQUEMENT SUR LE BOUTON */
-.button-with-icon:hover:not(:disabled) {
-  background-color: white;
-  color: #ff9f1b;
-}
-
-/* ✅ ACTIVE */
-.button-with-icon:active {
-  background-color: #ff9f1b;
-  color: white;
-}
-
-/* ✅ DISABLED */
-.button-with-icon:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 15px;
-  margin-left: 10px;
-}
-
-
-
-`
-
+  .icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    margin-left: 10px;
+  }
+`;
