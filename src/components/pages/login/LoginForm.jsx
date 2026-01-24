@@ -1,28 +1,32 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import styled from "styled-components";
-import { IoChevronForward } from "react-icons/io5";
-import { BsPersonCircle } from "react-icons/bs";
-import TextInput from "../../reusable-ul/TextInput";
-import PrimaryButton from "../../reusable-ul/PrimaryButton";
+import React, { useState } from "react"
+import { useNavigate } from "react-router-dom"
+import styled from "styled-components"
+import { IoChevronForward } from "react-icons/io5"
+import { BsPersonCircle } from "react-icons/bs"
+import TextInput from "../../reusable-ui/TextInput"
+import PrimaryButton from "../../reusable-ui/PrimaryButton"
+import { theme } from "../../../theme"
 
 export default function LoginForm() {
-  const [inputValue, setInputValue] = useState("");
-  const navigate = useNavigate();
+  // state
+  const [inputValue, setInputValue] = useState("")
+  const navigate = useNavigate()
 
+  // comportements
   const handleSubmit = (event) => {
-    event.preventDefault();
-    if (!inputValue) return;
-    navigate(`/order/${inputValue}`);
-    setInputValue("");
-  };
+    console.log("submitted")
+    event.preventDefault()
+    setInputValue("")
+    navigate(`order/${inputValue}`)
+  }
 
   const handleChange = (event) => {
-    setInputValue(event.target.value);
-  };
+    setInputValue(event.target.value)
+  }
 
+  // affichage
   return (
-    <LoginFormStyled onSubmit={handleSubmit}>
+    <LoginFormStyled action="submit" onSubmit={handleSubmit}>
       <div>
         <h1>Bienvenue chez nous !</h1>
         <hr />
@@ -32,49 +36,50 @@ export default function LoginForm() {
         <TextInput
           value={inputValue}
           onChange={handleChange}
-          placeholder="Entrez votre prénom"
+          placeholder={"Entrez votre prénom"}
           required
-          Icon={<BsPersonCircle />}
+          Icon={<BsPersonCircle className="icon" />}
         />
+
         <PrimaryButton
           label={"Accéder à mon espace"}
           Icon={<IoChevronForward className="icon" />}
         />
       </div>
     </LoginFormStyled>
-  );
+  )
 }
 
 const LoginFormStyled = styled.form`
   text-align: center;
   max-width: 500px;
   min-width: 400px;
-  margin: 0 auto;
-  padding: 2.5rem 2rem;
-  border-radius: 5px;
+  margin: 0px auto;
+  padding: 40px ${theme.spacing.lg};
+  border-radius: ${theme.borderRadius.round};
   font-family: "Amatic SC", cursive;
 
   hr {
-    border: 1.5px solid #f56a2c;
-    margin-bottom: 40px;
+    border: 1.5px solid ${theme.colors.loginLine};
+    margin-bottom: ${theme.gridUnit * 5}px;
   }
 
   h1 {
-    color: white;
-    font-size: 48px;
+    color: ${theme.colors.white};
+    font-size: ${theme.fonts.size.P5};
   }
 
   h2 {
-    color: white;
     margin: 20px 10px 10px;
-    font-size: 36px;
+    color: ${theme.colors.white};
+    font-size: ${theme.fonts.size.P4};
   }
 
   .icon {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 18px;
+    font-size: ${theme.fonts.size.P0};
     margin-left: 10px;
   }
-`;
+`

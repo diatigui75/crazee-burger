@@ -1,23 +1,18 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom"
 
 export default function OrderPage() {
+  // state
+  const { username } = useParams()
 
-    //State (state, données)
-    const { username } = useParams()
-    console.log("parametres:", username);
+  // comportements
 
-
-    //Behavior (comportements)
-
-
-    //Render (affichage)
-
-    return (
-        <div>
-            <h1>Bonjour {username} !</h1>
-            <Link to="/">
-                <button>Déconnexion</button>
-            </Link>
-        </div>
-    )
+  //affichage
+  return (
+    <div>
+      <h1>Bonjour {username}</h1>
+      <Link to="/">
+        <button>Déconnexion</button>
+      </Link>
+    </div>
+  )
 }
