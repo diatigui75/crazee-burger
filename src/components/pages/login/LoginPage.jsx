@@ -5,7 +5,7 @@ import LoginForm from "./LoginForm"
 export default function LoginPage() {
   return (
     <LoginPageStyled>
-      <Logo />
+      <Logo className={"logo-login-page"} />
       <LoginForm />
     </LoginPageStyled>
   )
@@ -32,4 +32,9 @@ const LoginPageStyled = styled.div`
     bottom: 0;
     z-index: -1;
   }
+
+  .logo-login-page{
+    transform: scale(2.5);
+  }
+
 `
