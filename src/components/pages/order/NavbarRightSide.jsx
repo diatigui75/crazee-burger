@@ -1,22 +1,27 @@
 import { Link } from "react-router-dom";
 import styled from "styled-components";
+import Profile from "./Profile";
 
 export default function NavbarRightSide({ username }) {
     return (
-        <NavbarRightSideStyled>
-            <div className="right-side">
-                Rigth
-                <h1>Bonjour {username}</h1>
-                <Link to="/">
-                    <button>Déconnexion</button>
-                </Link>
-            </div>
+        <NavbarRightSideStyled className="right-side">
+            <Profile />
         </NavbarRightSideStyled>
     )
 }
 
 const NavbarRightSideStyled = styled.div`
-          background-color: purple;
+          display: flex;
+          align-items: center;
+          padding: 50px;
+
+          .admin-button{
+            background-color: lightblue;
+          }
+
+          .profile{
+            background-color: yellow;
+          }
        
 `;
 
