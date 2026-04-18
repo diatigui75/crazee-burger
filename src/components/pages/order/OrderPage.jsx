@@ -1,23 +1,42 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom"
+import styled from "styled-components"
+import Navbar from "./Navbar"
+import Main from "./Main"
+import { theme } from "../../../theme"
 
 export default function OrderPage() {
+  // state
+  const { username } = useParams()
 
-    //State (state, données)
-    const { username } = useParams()
-    console.log("parametres:", username);
+  // comportements
 
-
-    //Behavior (comportements)
-
-
-    //Render (affichage)
-
-    return (
-        <div>
-            <h1>Bonjour {username} !</h1>
-            <Link to="/">
-                <button>Déconnexion</button>
-            </Link>
-        </div>
-    )
+  //affichage
+  return (
+    <OrderPageStyled>
+      <div className="container">
+        <Navbar username={username} />
+        <Main />
+      </div>
+    </OrderPageStyled>
+  )
 }
+
+const OrderPageStyled = styled.div`
+
+  background-color: ${theme.colors.primary};
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+
+  .container{
+    background-color: red;
+    height: 95vh;
+    width: 1500px;
+    display: flex;
+    flex-direction: column;
+    border-radius: ${theme.borderRadius.extraRound};
+
+  }
+`;
